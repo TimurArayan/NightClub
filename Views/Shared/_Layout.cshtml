@@ -1,0 +1,65 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - NightClub</title>
+    <link rel="stylesheet" href="~/css/nightclub.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">💃 NightClub</a>
+            <div class="navbar-nav">
+
+                <a class="nav-link" href="/">Главная</a>
+                   
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="nav-link" href="/Admin">Админ-панель</a>
+                }
+
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <a class="nav-link" href="/Profile">Профиль</a>
+
+                    @if (User.IsInRole("Worker") || User.IsInRole("Admin"))
+                    {
+                        <!-- Работники и админы видят активные брони -->
+                        <a class="nav-link" href="/Booking/Active">Активные брони</a>
+                    }
+                    else
+                    {
+                        <!-- Обычные пользователи видят кнопку бронирования -->
+                        <a class="nav-link" href="/Booking">Забронировать</a>
+                    }
+
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                        <button class="btn btn-link text-light nav-link" type="submit">Выйти</button>
+                    </form>
+                }
+                else
+                {
+                    <!-- Незалогиненные пользователи -->
+                    <a class="nav-link" href="/Identity/Account/Login">Войти</a>
+                    <a class="nav-link" href="/Identity/Account/Register">Регистрация</a>
+
+                    <!-- Незалогиненные тоже видят кнопку, но она ведёт на логин -->
+                    <a class="nav-link" href="/Identity/Account/Login">Забронировать</a>
+                }
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

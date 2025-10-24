@@ -1,0 +1,26 @@
+﻿@model IEnumerable<NightClub.Models.Booking>
+
+<h2>Активные бронирования</h2>
+
+<table class="table table-dark">
+    <tr>
+        <th>Столик</th>
+        <th>Email</th>
+        <th>Дата</th>
+        <th>Действие</th>
+    </tr>
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.TableNumber</td>
+            <td>@b.UserEmail</td>
+            <td>@b.CreatedAt</td>
+            <td>
+                <form asp-action="Cancel" method="post">
+                    <input type="hidden" name="id" value="@b.Id" />
+                    <button class="btn btn-danger">Отменить</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

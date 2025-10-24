@@ -1,0 +1,80 @@
+﻿body {
+    background-color: #0d001a;
+    color: #f0f0f0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #3a0066, #6600cc);
+    box-shadow: 0 0 15px #ff00ff;
+}
+
+    .navbar a {
+        color: #fff;
+        transition: 0.3s;
+    }
+
+        .navbar a:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+.btn {
+    border-radius: 10px;
+    padding: 5px 15px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background-color: #6600cc;
+    border: none;
+}
+
+    .btn-primary:hover {
+        background-color: #9900ff;
+    }
+
+h1, h2, h3 {
+    color: #ffccff;
+    text-shadow: 0 0 10px #ff00ff;
+}
+body {
+    background-color: #0d001a;
+    color: #f0f0f0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #3a0066, #6600cc);
+    box-shadow: 0 0 15px #ff00ff;
+}
+
+    .navbar a {
+        color: #fff;
+        transition: 0.3s;
+    }
+
+        .navbar a:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+.btn {
+    border-radius: 10px;
+    padding: 5px 15px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background-color: #6600cc;
+    border: none;
+}
+
+    .btn-primary:hover {
+        background-color: #9900ff;
+    }
+
+h1, h2, h3 {
+    color: #ffccff;
+    text-shadow: 0 0 10px #ff00ff;
+}

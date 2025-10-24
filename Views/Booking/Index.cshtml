@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Бронирование столика";
+}
+
+<h2>Выберите столик</h2>
+
+@if (ViewData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@ViewData["ErrorMessage"]</div>
+}
+
+<form method="post" action="/Booking/Confirm">
+    <div class="mb-3">
+        <label>Номер столика:</label>
+        <select name="TableNumber" class="form-select">
+            @for (int i = 1; i <= 10; i++)
+            {
+                <option value="@i">@i</option>
+            }
+        </select>
+    </div>
+    <button class="btn btn-primary">Забронировать</button>
+</form>

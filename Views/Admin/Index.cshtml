@@ -1,0 +1,32 @@
+﻿@model List<NightClub.Models.Admin.UserRoleViewModel>
+
+<h2>Пользователи</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Роль</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Email</td>
+                <td>@item.Role</td>
+                <td>
+                    <form asp-action="MakeWorker" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="btn btn-success">Сделать работником</button>
+                    </form>
+                    <form asp-action="MakeUser" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="btn btn-warning">Сделать пользователем</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
